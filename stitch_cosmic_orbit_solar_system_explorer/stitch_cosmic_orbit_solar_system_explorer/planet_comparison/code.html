@@ -1,0 +1,381 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planet Comparison — Aetheris</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#8ED5FF',
+        'on-primary': '#00354A',
+        'primary-container': '#38BDF8',
+        'on-primary-container': '#004965',
+        'secondary': '#D0BCFF',
+        'on-secondary': '#3C0091',
+        'secondary-container': '#571BC1',
+        'on-secondary-container': '#C4ABFF',
+        'tertiary': '#FFC176',
+        'on-tertiary': '#472A00',
+        'tertiary-container': '#F1A02B',
+        'on-tertiary-container': '#613B00',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#080D1E',
+        'on-background': '#DDE1FA',
+        'surface': '#0E1324',
+        'surface-dim': '#080D1E',
+        'surface-bright': '#34384B',
+        'surface-container-lowest': '#080D1E',
+        'surface-container-low': '#161B2C',
+        'surface-container': '#1A1F30',
+        'surface-container-high': '#24293B',
+        'surface-container-highest': '#2F3447',
+        'on-surface': '#DDE1FA',
+        'surface-variant': '#3E484F',
+        'on-surface-variant': '#BDC8D1',
+        'outline': '#87929A',
+        'outline-variant': '#3E484F',
+        'inverse-surface': '#DDE1FA',
+        'inverse-on-surface': '#2B3042',
+        'inverse-primary': '#00668A',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Text"', 'sans-serif'],
+        'headline': ['"Red Hat Text"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-exit': 'cubic-bezier(0.4, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Text:wght@600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+  <div class="relative min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Shell -->
+    <header class="relative z-20 w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex items-center justify-between gap-gutter-md">
+      <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm text-on-surface hover:text-primary transition-colors duration-state-change">
+        <span class="flex items-center justify-center w-9 h-9 rounded-full bg-surface-container/80 backdrop-blur-md border border-outline-variant text-primary">
+          <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">orbit</span>
+        </span>
+        <span data-design-text-token="title-md" class="font-headline text-title-md tracking-wider uppercase text-on-surface">Aetheris</span>
+      </a>
+
+      <nav aria-label="Primary navigation" class="flex items-center gap-gutter-xs p-1.5 rounded-full bg-surface-container/75 backdrop-blur-md border border-outline-variant/60 overflow-x-auto">
+        <a href="../landing/LandingPage.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change whitespace-nowrap">Home</a>
+        <a href="../solar-system-explorer/SolarSystemExplorer.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change whitespace-nowrap">Solar System</a>
+        <a href="PlanetComparison.html" class="px-gutter-md py-2 rounded-full bg-surface-container-high text-primary font-label text-label-sm border border-primary/40 whitespace-nowrap">Compare</a>
+        <a href="../space-facts/SpaceFacts.html" class="px-gutter-md py-2 rounded-full text-on-surface-variant hover:text-on-surface font-label text-label-sm transition-colors duration-state-change whitespace-nowrap">Space Facts</a>
+      </nav>
+
+      <a href="../solar-system-explorer/SolarSystemExplorer.html" class="hidden md:inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-full bg-surface-container/80 backdrop-blur-md border border-outline-variant text-on-surface font-label text-label-sm hover:border-primary hover:text-primary transition-colors duration-state-change">
+        <span>Open Orrery</span>
+      </a>
+    </header>
+
+    <!-- Main Comparison Workspace -->
+    <main class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-xl">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-primary uppercase tracking-wider">Comparative Telemetry</span>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface">Planet Comparison</h1>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant max-w-md">
+          Select any two worlds to compare their physical diameter, mean surface temperature, solar distance, and orbital period.
+        </p>
+      </div>
+
+      <!-- Two-Planet Selector & Visual Stage -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+        <!-- Planet A Card -->
+        <article class="rounded-lg bg-surface-container/80 backdrop-blur-md border border-primary/40 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <label for="selectA" class="font-label text-label-sm text-primary uppercase">Planet A</label>
+            <select id="selectA" class="rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm px-gutter-md py-1.5 focus:border-primary focus:ring-0">
+              <option value="mercury">Mercury</option>
+              <option value="venus">Venus</option>
+              <option value="earth" selected>Earth</option>
+              <option value="mars">Mars</option>
+              <option value="jupiter">Jupiter</option>
+              <option value="saturn">Saturn</option>
+              <option value="uranus">Uranus</option>
+              <option value="neptune">Neptune</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-gutter-lg py-gutter-sm">
+            <img id="imgA" src="https://lh3.googleusercontent.com/aida/ALJJyrCVSE85bY6yaL2QoK-sjMov74Ynn0JhhRmdbUcmSXawwY8IfzbtqOarYTY8myXZ7wqkPT_5nupJBVNQq-63fJnvhwPXA_0QvPJs6Ss8TK-tDPE8rR4yo5DfQ33zk_i0gxo_5NBuaeIg2EuIr9ummOBK8gPcoFbXizZdeWqVu-37v7HuNSgVU8mz8iJmyKKq1TB61FU2R4p8ukXOXSd0wwEGacrTN0sYPQ3Wzgb-7-g" alt="Earth" class="w-24 h-24 rounded-full object-cover mix-blend-screen shadow-[0_0_28px_rgba(56,189,248,0.4)] shrink-0">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="nameA" class="font-headline text-headline-lg text-on-surface">Earth</h2>
+              <span id="typeA" class="font-label text-label-sm text-on-surface-variant">Terrestrial · 1 Moon</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Planet B Card -->
+        <article class="rounded-lg bg-surface-container/80 backdrop-blur-md border border-secondary/40 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-md">
+            <label for="selectB" class="font-label text-label-sm text-secondary uppercase">Planet B</label>
+            <select id="selectB" class="rounded-full bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm px-gutter-md py-1.5 focus:border-secondary focus:ring-0">
+              <option value="mercury">Mercury</option>
+              <option value="venus">Venus</option>
+              <option value="earth">Earth</option>
+              <option value="mars">Mars</option>
+              <option value="jupiter" selected>Jupiter</option>
+              <option value="saturn">Saturn</option>
+              <option value="uranus">Uranus</option>
+              <option value="neptune">Neptune</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-gutter-lg py-gutter-sm">
+            <img id="imgB" src="https://lh3.googleusercontent.com/aida/ALJJyrBIBAJE11X_U4Z5pz1yT2hsz7dUFpg_858EnPBAU4ix7D5hdt1GcAIGwMmsCIvTwGxNOX58G0Fr-9SkpUIP8fvzzW1FR_CKmdq-gsFMjYATP3wRzXpBWjIkrAZJ-6tlP__6e4YlOtpL0VYzgVeCpfWClH5XcUPSC4oX_-W-recx_OE-PGuyKMoH8KdiFYQpq7TzZ6D69PseUdeQsAQ1ODKfjENlJZzvRpbNgTz5jQB-sxs" alt="Jupiter" class="w-24 h-24 rounded-full object-cover mix-blend-screen shadow-[0_0_28px_rgba(208,188,255,0.4)] shrink-0">
+            <div class="flex flex-col gap-gutter-xs">
+              <h2 id="nameB" class="font-headline text-headline-lg text-on-surface">Jupiter</h2>
+              <span id="typeB" class="font-label text-label-sm text-on-surface-variant">Gas Giant · 95 Moons</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Visual Comparison Charts -->
+      <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+
+        <!-- Chart 1: Size (Diameter) -->
+        <article class="rounded-lg bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-headline-sm text-on-surface">Equatorial Diameter</h3>
+            <span id="ratioSize" class="font-mono text-mono-sm text-primary tabular-nums">10.97× ratio</span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between font-mono text-mono-sm">
+              <span id="lblSizeA" class="text-primary">Earth</span>
+              <span id="valSizeA" class="text-on-surface tabular-nums">12,742 km</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-container-lowest overflow-hidden">
+              <div id="barSizeA" class="h-full rounded-full bg-primary" style="width: 9%;"></div>
+            </div>
+            <div class="flex items-center justify-between font-mono text-mono-sm pt-gutter-xs">
+              <span id="lblSizeB" class="text-secondary">Jupiter</span>
+              <span id="valSizeB" class="text-on-surface tabular-nums">139,820 km</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-container-lowest overflow-hidden">
+              <div id="barSizeB" class="h-full rounded-full bg-secondary" style="width: 100%;"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chart 2: Distance from Sun -->
+        <article class="rounded-lg bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-headline-sm text-on-surface">Distance from Sun</h3>
+            <span id="ratioDist" class="font-mono text-mono-sm text-primary tabular-nums">5.20× ratio</span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between font-mono text-mono-sm">
+              <span id="lblDistA" class="text-primary">Earth</span>
+              <span id="valDistA" class="text-on-surface tabular-nums">149.6M km</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-container-lowest overflow-hidden">
+              <div id="barDistA" class="h-full rounded-full bg-primary" style="width: 19%;"></div>
+            </div>
+            <div class="flex items-center justify-between font-mono text-mono-sm pt-gutter-xs">
+              <span id="lblDistB" class="text-secondary">Jupiter</span>
+              <span id="valDistB" class="text-on-surface tabular-nums">778.5M km</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-container-lowest overflow-hidden">
+              <div id="barDistB" class="h-full rounded-full bg-secondary" style="width: 100%;"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chart 3: Mean Temperature -->
+        <article class="rounded-lg bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-headline-sm text-on-surface">Mean Temperature</h3>
+            <span class="font-mono text-mono-sm text-tertiary tabular-nums">Kelvin / Celsius</span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between font-mono text-mono-sm">
+              <span id="lblTempA" class="text-primary">Earth</span>
+              <span id="valTempA" class="text-on-surface tabular-nums">15 °C</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-container-lowest overflow-hidden">
+              <div id="barTempA" class="h-full rounded-full bg-primary" style="width: 45%;"></div>
+            </div>
+            <div class="flex items-center justify-between font-mono text-mono-sm pt-gutter-xs">
+              <span id="lblTempB" class="text-secondary">Jupiter</span>
+              <span id="valTempB" class="text-on-surface tabular-nums">-110 °C</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-container-lowest overflow-hidden">
+              <div id="barTempB" class="h-full rounded-full bg-secondary" style="width: 24%;"></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chart 4: Orbital Period -->
+        <article class="rounded-lg bg-surface-container/80 backdrop-blur-md border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-headline-sm text-on-surface">Orbital Period</h3>
+            <span id="ratioOrbit" class="font-mono text-mono-sm text-primary tabular-nums">11.86× year</span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between font-mono text-mono-sm">
+              <span id="lblOrbitA" class="text-primary">Earth</span>
+              <span id="valOrbitA" class="text-on-surface tabular-nums">365 days</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-container-lowest overflow-hidden">
+              <div id="barOrbitA" class="h-full rounded-full bg-primary" style="width: 8%;"></div>
+            </div>
+            <div class="flex items-center justify-between font-mono text-mono-sm pt-gutter-xs">
+              <span id="lblOrbitB" class="text-secondary">Jupiter</span>
+              <span id="valOrbitB" class="text-on-surface tabular-nums">4,333 days</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-surface-container-lowest overflow-hidden">
+              <div id="barOrbitB" class="h-full rounded-full bg-secondary" style="width: 100%;"></div>
+            </div>
+          </div>
+        </article>
+
+      </section>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="182e2def98f728d3===../../images/mercury.jpg|||d63573d95381e1fd===../../images/venus.jpg|||c044675c8114b080===../../images/earth.jpg|||dcfb2befbd8b5985===../../images/mars.jpg|||ad9cf20e429a4764===../../images/jupiter.jpg|||b3ea4d210cd11a40===../../images/saturn.jpg|||b475bb6f2b732916===../../images/uranus.jpg|||19a06171a2fed4e7===../../images/neptune.jpg">
+    const PLANETS = {
+      mercury: { name: 'Mercury', type: 'Terrestrial · 0 Moons', img: 'https://lh3.googleusercontent.com/aida/ALJJyrAH65Xm1v2NUmrYYgbXA4HcVcJnsi-qWqzHQbyQMGNUzc640tfPHVGZ9swQ78Hq5UlJ7ccZmrfDDulJV4NA7ZwJ_FeKnatXGhjZTZQrPQ8ps8lk6haiEEGwSopMXBNJAv6OmD5Zl6BPm7fdra4G7vSdA02Xiw4LFD34m9YDovlQfa3JTYFzFEUBYLi5HCeTvQg_EeGPCbhNgiy2j_3Cpy8bcuDX10iOYItBqcagCSxYnlk', km: 4879, dist: 57.9, distLabel: '57.9M km', temp: 167, orbitDays: 88 },
+      venus:   { name: 'Venus',   type: 'Terrestrial · 0 Moons', img: 'https://lh3.googleusercontent.com/aida/ALJJyrD4wXdiKGCysdEfSAGHj_TyHSopC77TACpFrSWabpLaBIbgk7CXemcptdxBfLvwCUpRzipbRpnWiJR8udPsoxZMBxO6oySVu7QTqEcMUXABEfe850dMCUm1khMwvIY9oipAvZsFn26RCgpOe7LX9rc-nJoex3Hfb7Fv374Bjn7ndSln8M1U0sm98akA4gEibaqXsssdaFkpzeXkYRn_-7g_1W1SNEcgg8Nn8SkHl8Xr',   km: 12104, dist: 108.2, distLabel: '108.2M km', temp: 464, orbitDays: 225 },
+      earth:   { name: 'Earth',   type: 'Terrestrial · 1 Moon',  img: 'https://lh3.googleusercontent.com/aida/ALJJyrCVSE85bY6yaL2QoK-sjMov74Ynn0JhhRmdbUcmSXawwY8IfzbtqOarYTY8myXZ7wqkPT_5nupJBVNQq-63fJnvhwPXA_0QvPJs6Ss8TK-tDPE8rR4yo5DfQ33zk_i0gxo_5NBuaeIg2EuIr9ummOBK8gPcoFbXizZdeWqVu-37v7HuNSgVU8mz8iJmyKKq1TB61FU2R4p8ukXOXSd0wwEGacrTN0sYPQ3Wzgb-7-g',   km: 12742, dist: 149.6, distLabel: '149.6M km', temp: 15,  orbitDays: 365 },
+      mars:    { name: 'Mars',    type: 'Terrestrial · 2 Moons', img: 'https://lh3.googleusercontent.com/aida/ALJJyrBAV8Xmzbwcuea_iEWT3n3_P19nM7jnU63I3iJqvz2m_1eyhHSjtEVAXDZKo4VNC2AgI00sqp3au5CVu23fz_R6PKOrRtiOjWDw2c3JnBrVXqk0sMM05yhhmDfSonqys0_m8MkFV3LRKZR19_pcUWk1VJhZKMOsNnbQkyQ9WMbAy9vuvKe67QlT2QClAQKnXNR_gPQ0OFrG1HMp860wjqGZjyjXY-2Nqr97pIo_vw',    km: 6779,  dist: 227.9, distLabel: '227.9M km', temp: -65, orbitDays: 687 },
+      jupiter: { name: 'Jupiter', type: 'Gas Giant · 95 Moons',  img: 'https://lh3.googleusercontent.com/aida/ALJJyrBIBAJE11X_U4Z5pz1yT2hsz7dUFpg_858EnPBAU4ix7D5hdt1GcAIGwMmsCIvTwGxNOX58G0Fr-9SkpUIP8fvzzW1FR_CKmdq-gsFMjYATP3wRzXpBWjIkrAZJ-6tlP__6e4YlOtpL0VYzgVeCpfWClH5XcUPSC4oX_-W-recx_OE-PGuyKMoH8KdiFYQpq7TzZ6D69PseUdeQsAQ1ODKfjENlJZzvRpbNgTz5jQB-sxs', km: 139820, dist: 778.5, distLabel: '778.5M km', temp: -110, orbitDays: 4333 },
+      saturn:  { name: 'Saturn',  type: 'Gas Giant · 146 Moons', img: 'https://lh3.googleusercontent.com/aida/ALJJyrC042hVFp8S2fjh8HUH2wM4-TBu6BQ7M9wIG5nuUsm_sriHIScDVna4SrQwYeqX-Sfu1f7G2talhrjoLK6D2KOqJJ-TBxeFVm5ob0z4p3RIkGNliKiAT5l6BdqobfPCV1YcEHvkKqVs5YGvNnK6027FnxGr8v_4vJZ3wuDcin4kt7Iuf7PA1tz3Ilk6qtxYU8Zj9V4TIfYQnarjSKPnWT5Wyq5hwC9Q1clXFtFwfno8',  km: 116460, dist: 1430,  distLabel: '1.43B km',  temp: -140, orbitDays: 10759 },
+      uranus:  { name: 'Uranus',  type: 'Ice Giant · 28 Moons',  img: 'https://lh3.googleusercontent.com/aida/ALJJyrDrzsQpRO0_hItmC75S1N05SlT7YydLub3YL04R5lY0sRc5fx5KdUWVOufF4bfma-jnmkUCv77XvxjadraXPv44G4Fhh6XV0DbePnvHlI-clOEIO5DG8iVU1fKU4u2HYOx09CUfTwjXPDNGvDw_OVIk8Sl5iEKFaZ4okoBduZ3BMBC-zIUMfSDsVL902Huni92CMoC5sWLnCIz5PXn9sZlwIhgLEYFEmZOw7qX0R-qakg',  km: 50724,  dist: 2870,  distLabel: '2.87B km',  temp: -195, orbitDays: 30687 },
+      neptune: { name: 'Neptune', type: 'Ice Giant · 16 Moons',  img: 'https://lh3.googleusercontent.com/aida/ALJJyrD4ev-S48gOCxwQ768VwKldw_PG_LYSflu5BrjoZH6f_WCkX6cNnkNCOnWCqkDkhLMgWGjeD7iQHHPgXhvk2PA39W2TwVMk1v6Q29nknKaZEXIgYK1JgtbqJMa2XUneRT6CnddRV4gk_jXBRvuRPzqRt_ZK_s1nDNMl50EuqRORU2G5CnHecsLZfJhtTfVyIZGJObwdx7EjHPiXtWEa_83oxI0FQHxREBtjWOmmV5Jo-Og', km: 49244,  dist: 4500,  distLabel: '4.50B km',  temp: -200, orbitDays: 60190 }
+    };
+
+    const selA = document.getElementById('selectA');
+    const selB = document.getElementById('selectB');
+
+    function updateComparison() {
+      const a = PLANETS[selA.value];
+      const b = PLANETS[selB.value];
+
+      document.getElementById('imgA').src = a.img;
+      document.getElementById('nameA').textContent = a.name;
+      document.getElementById('typeA').textContent = a.type;
+      document.getElementById('imgB').src = b.img;
+      document.getElementById('nameB').textContent = b.name;
+      document.getElementById('typeB').textContent = b.type;
+
+      // Size
+      const maxKm = Math.max(a.km, b.km);
+      document.getElementById('lblSizeA').textContent = a.name;
+      document.getElementById('lblSizeB').textContent = b.name;
+      document.getElementById('valSizeA').textContent = a.km.toLocaleString() + ' km';
+      document.getElementById('valSizeB').textContent = b.km.toLocaleString() + ' km';
+      document.getElementById('barSizeA').style.width = Math.max(6, (a.km / maxKm) * 100) + '%';
+      document.getElementById('barSizeB').style.width = Math.max(6, (b.km / maxKm) * 100) + '%';
+      document.getElementById('ratioSize').textContent = (Math.max(a.km, b.km) / Math.min(a.km, b.km)).toFixed(2) + '× ratio';
+
+      // Distance
+      const maxDist = Math.max(a.dist, b.dist);
+      document.getElementById('lblDistA').textContent = a.name;
+      document.getElementById('lblDistB').textContent = b.name;
+      document.getElementById('valDistA').textContent = a.distLabel;
+      document.getElementById('valDistB').textContent = b.distLabel;
+      document.getElementById('barDistA').style.width = Math.max(6, (a.dist / maxDist) * 100) + '%';
+      document.getElementById('barDistB').style.width = Math.max(6, (b.dist / maxDist) * 100) + '%';
+      document.getElementById('ratioDist').textContent = (Math.max(a.dist, b.dist) / Math.min(a.dist, b.dist)).toFixed(2) + '× ratio';
+
+      // Temperature (Kelvin normalized 0 to 750K)
+      const kA = a.temp + 273.15;
+      const kB = b.temp + 273.15;
+      document.getElementById('lblTempA').textContent = a.name;
+      document.getElementById('lblTempB').textContent = b.name;
+      document.getElementById('valTempA').textContent = a.temp + ' °C';
+      document.getElementById('valTempB').textContent = b.temp + ' °C';
+      document.getElementById('barTempA').style.width = Math.min(100, Math.max(8, (kA / 750) * 100)) + '%';
+      document.getElementById('barTempB').style.width = Math.min(100, Math.max(8, (kB / 750) * 100)) + '%';
+
+      // Orbit
+      const maxOrb = Math.max(a.orbitDays, b.orbitDays);
+      document.getElementById('lblOrbitA').textContent = a.name;
+      document.getElementById('lblOrbitB').textContent = b.name;
+      document.getElementById('valOrbitA').textContent = a.orbitDays.toLocaleString() + ' days';
+      document.getElementById('valOrbitB').textContent = b.orbitDays.toLocaleString() + ' days';
+      document.getElementById('barOrbitA').style.width = Math.max(6, (a.orbitDays / maxOrb) * 100) + '%';
+      document.getElementById('barOrbitB').style.width = Math.max(6, (b.orbitDays / maxOrb) * 100) + '%';
+      document.getElementById('ratioOrbit').textContent = (Math.max(a.orbitDays, b.orbitDays) / Math.min(a.orbitDays, b.orbitDays)).toFixed(2) + '× ratio';
+    }
+
+    selA.addEventListener('change', updateComparison);
+    selB.addEventListener('change', updateComparison);
+    updateComparison();
+  </script>
+
+
+</body></html>
